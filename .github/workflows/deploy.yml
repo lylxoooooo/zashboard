@@ -45,12 +45,16 @@ jobs:
 
       - name: Type check
         if: matrix.font.key == 'all'
-        run: pnpm run type-check
+        run: |
+          pnpm run type-check
+          node --test test/dashboard-update.test.mjs
 
       - name: Build
         env:
           FONT: ${{ matrix.font.key }}
-        run: pnpm run build
+        run: |
+          pnpm run build
+          node -e 'require("node:fs").writeFileSync("dist/version.json", JSON.stringify({ commit: process.env.GITHUB_SHA, font: process.env.FONT, version: require("./package.json").version }) + "\n")'
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

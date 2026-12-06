@@ -3,6 +3,7 @@ import HonkLogo from '@/assets/images/honk.svg'
 import MetacubexLogo from '@/assets/images/metacubex.jpg'
 import { MIHOMO, MIHOMO_CHANNEL } from '@/constant'
 import { fetchWithLocalCache } from '@/helper/cache'
+import { dashboardUpdateUrl, isDashboardUpdateAvailable } from '@/helper/dashboard-update'
 import { getRequestErrorMessage } from '@/helper/request-error'
 import { autoUpgradeCore, autoUpgradeDashboard, checkUpgradeCore } from '@/store/settings'
 import { activeBackend } from '@/store/setup'
@@ -146,12 +147,14 @@ const fetchIsCoreUpdateAvailable = async () => {
 }
 
 export const checkUIUpdate = async () => {
-  const { tag_name } = await fetchWithLocalCache<{ tag_name: string }>(
-    'https://api.github.com/repos/Zephyruso/zashboard/releases/latest',
-    zashboardVersion.value,
-  )
-
-  isUIUpdateAvailable.value = Boolean(tag_name && tag_name !== `v${zashboardVersion.value}`)
+  try {
+    const url = dashboardUpdateUrl(__FONT__)
+    const manifest = await fetchWithLocalCache<unknown>(url, __BUILD_COMMIT__)
+    isUIUpdateAvailable.value = isDashboardUpdateAvailable(manifest, __BUILD_COMMIT__, __FONT__)
+  } catch (error) {
+    isUIUpdateAvailable.value = false
+    console.warn('Failed to check dashboard update', error)
+  }
 
   if (isUIUpdateAvailable.value && autoUpgradeDashboard.value) {
     upgradeUI().catch(() => {})
