@@ -1,5 +1,48 @@
 minimumReleaseAge: 10080
 
+# Exact-version exceptions for reviewed security fixes; retain the seven-day policy for other packages.
+minimumReleaseAgeExclude:
+  # Required transitive source-map version; verified stable release (2026-11-29).
+  - 'source-map-js@1.3.0'
+  - 'cross-spawn@7.1.2'
+  - 'follow-redirects@1.16.2'
+  - 'fast-uri@3.1.9'
+  - 'glob@14.0.7'
+  - 'minimatch@11.0.10'
+  - 'esbuild@0.28.1'
+  - 'terser@5.51.3'
+  - 'serialize-javascript@7.1.3'
+  - 'dompurify@3.5.1'
+  - 'vue-i18n@11.4.25'
+  - 'axios@1.22.0'
+  - 'vite@8.1.7'
+  - '@intlify/core-base@11.4.25'
+  - '@intlify/devtools-types@11.4.25'
+  - '@intlify/message-compiler@11.4.25'
+  - '@intlify/shared@11.4.25'
+  - 'vue@3.5.47'
+  - '@vue/compiler-core@3.5.47'
+  - '@vue/compiler-dom@3.5.47'
+  - '@vue/compiler-sfc@3.5.47'
+  - '@vue/compiler-ssr@3.5.47'
+  - '@vue/reactivity@3.5.47'
+  - '@vue/runtime-core@3.5.47'
+  - '@vue/runtime-dom@3.5.47'
+  - '@vue/server-renderer@3.5.47'
+  - '@vue/shared@3.5.47'
+
+# Remove once upstream dependency ranges resolve secure releases.
+# Workbox's glob and the affected minimatch 10.x range require major-version overrides.
+overrides:
+  'cross-spawn': '7.1.2'
+  'follow-redirects': '1.16.2'
+  'fast-uri': '3.1.9'
+  'workbox-build>glob': '14.0.7'
+  'minimatch@10': '11.0.10'
+  'esbuild': '0.28.1'
+  'terser': '5.51.3'
+  'serialize-javascript': '7.1.3'
+
 allowBuilds:
   '@bufbuild/buf': true
   esbuild: true

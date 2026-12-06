@@ -1,0 +1,36 @@
+name: Dependency audit
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v6
+      - name: npm registry audit
+        run: |
+          mkdir -p audit-results
+          status=0
+          pnpm audit --json > audit-results/npm-all.json || status=1
+          pnpm audit --prod --json > audit-results/npm-prod.json || status=1
+          node -e 'for (const f of ["all","prod"]) { const r = require("./audit-results/npm-"+f+".json"); console.log("NPM_"+f, JSON.stringify(r.metadata)); if (!r.metadata || !r.metadata.vulnerabilities || Object.values(r.metadata.vulnerabilities).some(Boolean)) process.exitCode=1 }'
+          exit "$status"
+      - name: OSV exact-version scan
+        if: always()
+        run: python3 scripts/audit-dependencies.py
+      - name: Store audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-results
+          path: audit-results/
+          retention-days: 7

@@ -17,7 +17,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  security:
+    uses: ./.github/workflows/dependency-audit.yml
+
   build:
+    needs: security
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -47,7 +51,7 @@ jobs:
         if: matrix.font.key == 'all'
         run: |
           pnpm run type-check
-          node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs
+          node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs test/dependency-security.test.mjs
 
       - name: Build
         env:
