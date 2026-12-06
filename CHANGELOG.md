@@ -1,6 +1,23 @@
 # Changelog
 
-# Changelog
+## [3.31.0](https://github.com/lylxoooooo/zashboard/compare/v3.30.0...v3.31.0)
+
+First independent maintenance release of this fork, based on upstream Zashboard 3.30.0.
+
+### Features
+
+* Read supported subscription traffic and expiry snapshots from File Provider metadata nodes when native subscription information is unavailable.
+* Show the subscription expiry date on individual provider traffic cards.
+* Check for published dashboard updates in this fork, matching the installed font variant.
+
+### Maintenance
+
+* Maintain independent build and deployment workflows for all seven font variants.
+* Keep native HTTP Provider statistics and the Mihomo UI upgrade API unchanged.
+* Add regression tests for subscription parsing and update detection.
+* Update installation documentation and project-maintenance links; preserve upstream history and MIT attribution.
+
+Local subscription information is a snapshot, not live traffic telemetry. Unsupported, incomplete or ambiguous metadata is not inferred.
 
 ## [3.30.0](https://github.com/Zephyruso/zashboard/compare/v3.29.1...v3.30.0) (2026-10-28)
 

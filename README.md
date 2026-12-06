@@ -1,59 +1,103 @@
 # zashboard
 
+An independently maintained fork of [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard), a dashboard using the Clash API.
+
+基于原版 Zashboard 3.30.0 的独立维护分支。以稳定、兼容、最小改动为原则，延续原有界面与交互体验。
+
+[![Build and Deploy](https://github.com/lylxoooooo/zashboard/actions/workflows/deploy.yml/badge.svg)](https://github.com/lylxoooooo/zashboard/actions/workflows/deploy.yml) [![Release](https://img.shields.io/github/v/release/lylxoooooo/zashboard)](https://github.com/lylxoooooo/zashboard/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 <p align="center">
-  <img src="./readme/pc.png" height="300">
-  <img src="./readme/mobile.png" height="300">
+  <img src="./readme/pc.png" height="300" alt="Desktop dashboard">
+  <img src="./readme/mobile.png" height="300" alt="Mobile dashboard">
 </p>
 
-## **Requirement**
+## Maintenance / 维护方向
 
-Browser support
+- Preserve the original design, interactions, and Mihomo API behavior.
+- Prefer native subscription metadata; support compatible File Provider traffic and expiry snapshots.
+- Display subscription expiry dates on individual traffic overview cards.
+- Independently build and publish all seven existing font variants.
+- Use this fork for dashboard update checks, with the core still controlling the actual download URL.
 
-- Chrome 111 (released March 2023)
-- Firefox 128 (released July 2024)
-- Safari 16.4 (released March 2023)
+保留原作者的优秀设计与操作习惯，优先解决实际使用中的兼容性问题。文件订阅支持流量及套餐到期时间识别，首页各机场卡片新增到期时间，并使用本仓库独立构建、发布和检查更新。
+
+See [CHANGELOG](./CHANGELOG.md) for version history.
+
+## Requirements / 使用要求
+
+Browser support inherited from upstream:
+
+- Chrome 111 or later (March 2023)
+- Firefox 128 or later (July 2024)
+- Safari 16.4 or later (March 2023)
 - Not supported on iOS 16.4 jailbroken version.
 
-## **Online**
-
-即将下线
-Going offline soon
-
-## **Download**
-
-You can download the zashboard files here:
-
 > [!WARNING]
-> Support for sing-box has been removed. [Learn more about this
-> decision](./docs/sing-box-deprecation.md).
+> Support for sing-box has been removed upstream. [Learn more](./docs/sing-box-deprecation.md).
 
-release:
+## Download / 下载
 
-- [dist.zip (7.81 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip) – Includes better font-loading experience.
-- [dist-no-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-no-fonts.zip) – No fonts included, uses system fonts only.
-- [dist-cdn-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-cdn-fonts.zip) – Fonts loaded from unpkg.com, If you have trouble connecting to unpkg.com, **you may experience slow page loading**.
-- [dist-firasans-only.zip (1.67 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-firasans-only.zip) – Only with FiraSans Font
-- [dist-misans-only.zip (3.54 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-misans-only.zip) – Only with MiSans Font
-- [dist-pingfang-only.zip (3.25 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-pingfang-only.zip) – Only with PingFang Font
-- [dist-sarasa-only.zip (3.67 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-sarasa-only.zip) – Only with Sarasa Font
+This fork publishes static builds to its own branches. No separately hosted online dashboard or prebuilt Docker image is provided at present.
 
-dev:
+| Variant / 字体版本 | Published ZIP / 下载 |
+| --- | --- |
+| All fonts / 完整字体 | [gh-pages.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages.zip) |
+| No fonts / 系统字体 | [gh-pages-no-fonts.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-no-fonts.zip) |
+| CDN fonts / CDN 字体 | [gh-pages-cdn-fonts.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-cdn-fonts.zip) |
+| Fira Sans | [gh-pages-firasans-only.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-firasans-only.zip) |
+| MiSans | [gh-pages-misans-only.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-misans-only.zip) |
+| PingFang / 苹方 | [gh-pages-pingfang-only.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-pingfang-only.zip) |
+| Sarasa / 更纱黑体 | [gh-pages-sarasa-only.zip](https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages-sarasa-only.zip) |
 
-- [gh-pages.zip (7.81 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip)
-- [gh-pages-no-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-no-fonts.zip)
-- [gh-pages-cdn-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-cdn-fonts.zip)
-- [gh-pages-firasans-only.zip (1.67 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-firasans-only.zip)
-- [gh-pages-misans-only.zip (3.54 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-misans-only.zip)
-- [gh-pages-pingfang-only.zip (3.25 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-pingfang-only.zip)
-- [gh-pages-sarasa-only.zip (3.67 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-sarasa-only.zip)
+CDN fonts are loaded from unpkg.com; use a bundled-font or system-font variant if that service is slow or unavailable. Versioned release archives, when available, are listed on the [Releases page](https://github.com/lylxoooooo/zashboard/releases).
 
-## **Docker Setup**
+## Mihomo installation / 安装与更新
 
-To run zashboard via Docker, use the following command:
+Set the core's dashboard download URL to the chosen branch archive. For the complete font variant:
 
+```yaml
+external-ui: ui
+external-ui-name: zashboard
+external-ui-url: "https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages.zip"
 ```
-docker run -d -p 80:80 ghcr.io/zephyruso/zashboard:latest
+
+Apply the core configuration before updating the dashboard. Keep your existing controller address, secret and local UI path as appropriate for your installation.
+
+- **Manual update:** the dashboard asks Mihomo to download from the configured `external-ui-url`.
+- **Update check:** the dashboard checks the published build manifest in this fork for its installed font variant.
+- **Automatic update:** if enabled, detection invokes the same core update API. Use a matching font variant in the core URL.
+- **Migration:** after changing the URL from upstream, manually update once to install this fork's update-check logic.
+
+手动更新与自动更新的实际下载均由 Mihomo 的 `external-ui-url` 决定。首次迁移需要手动更新一次，并保持所选字体版本一致。
+
+## File Provider subscription information / 本地订阅信息
+
+Native `subscriptionInfo` takes priority. If a File Provider has no valid native information, the dashboard accepts a complete, unambiguous pair of metadata node names such as:
+
+```text
+Traffic: 12.5 GB | 100 GB
+Expire: 2030-12-15
+
+当前流量：25.75G / 200.00G
+到期时间：2030-12-20
 ```
+
+Supported names may also have an `F-` or `I-` prefix. Keep these metadata nodes in the Provider API output; your routing groups may exclude them. Values are snapshots from the local subscription file, not real-time usage. The original traffic display uses binary units; upload and download cannot be recovered separately from a combined usage value. Unsupported or incomplete formats are left unchanged.
+
+本地文件中的流量及日期为下载时的快照，不会自动向机场查询实时流量；更新本地订阅文件并重新载入后才会刷新。
+
+## Build from source / 源码构建
+
+Use Node.js 24 and the pnpm version specified in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run type-check
+node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs
+pnpm run build
+```
+
+Build output is in `dist/`. The inherited Dockerfile is available for local builds, but this fork does not currently publish container images.
 
 ## Tips
 
@@ -109,15 +153,21 @@ For example, with this mihomo configuration on remote server `192.168.1.1`:
 
 ```yaml
 external-ui: ui
-external-ui-url: https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip
+external-ui-url: https://github.com/lylxoooooo/zashboard/archive/refs/heads/gh-pages.zip
 external-controller: 0.0.0.0:9090
-secret: ''
+secret: 'replace-with-a-strong-secret'
 ```
 
-Opening `http://192.168.1.1:9090/ui` automatically connects to `http://192.168.1.1:9090` and saves the backend if the API probe succeeds. If mihomo requires authentication, pass its secret using `http://192.168.1.1:9090/ui?secret=your-secret`.
+Opening `http://192.168.1.1:9090/ui` starts same-origin backend detection. Enter the configured secret in the setup form if authentication is required. Restrict the controller to trusted clients with your firewall; do not expose it to the public Internet.
 
 `http://127.0.0.1:9090` with an empty secret is probed at the same time as a fallback, and the same-origin backend takes priority. If a candidate rejects the secret, the form keeps that address so you only need to enter the secret. If no candidate responds, the form shows `http://127.0.0.1:9090` for manual configuration. Editing or submitting the form during detection cancels automatic connection.
 
 Saved backends and explicit URL backend parameters retain their existing behavior. Automatic same-origin detection does not override them.
 
-### I code just for fun, not for money. If you really want to donate, please consider donating to [UNICEF](https://www.unicef.org/) to help hungry children.
+## License and credits / 许可证与致谢
+
+Originally created by [Zephyruso](https://github.com/Zephyruso). This fork preserves the upstream commit history, attribution and [MIT license](./LICENSE). See the [original project](https://github.com/Zephyruso/zashboard) for upstream history.
+
+感谢原作者及所有贡献者。此仓库是独立维护的 Fork，并非原作者的官方继任项目。
+
+The original author's donation suggestion: consider supporting [UNICEF](https://www.unicef.org/).

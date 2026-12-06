@@ -65,7 +65,7 @@ jobs:
           retention-days: 7
 
   # Never publish PR builds; wait for all seven builds to succeed.
-  # Automatic releases and container publishing are deferred for fork initialization.
+  # Container publishing remains disabled for this fork.
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -97,3 +97,66 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages${{ matrix.font.suffix }}
           force_orphan: false
+
+  # Create a versioned release only after all seven variants have been deployed.
+  # Rebuilds of an existing version never overwrite its tag or release assets.
+  release:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Check release tag
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(node -p 'require("./package.json").version')"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          existing="$(git ls-remote --tags origin "refs/tags/$tag")"
+          if [[ -n "$existing" ]]; then
+            echo "create=false" >> "$GITHUB_OUTPUT"
+            echo "Tag $tag already exists; leaving the existing version untouched."
+          else
+            echo "create=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download all font variants
+        if: steps.version.outputs.create == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist*
+          path: release-artifacts
+
+      - name: Package verified artifacts
+        if: steps.version.outputs.create == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-zips
+          for name in dist dist-cdn-fonts dist-firasans-only dist-misans-only dist-pingfang-only dist-sarasa-only dist-no-fonts; do
+            test -f "release-artifacts/$name/index.html"
+            test -f "release-artifacts/$name/version.json"
+            (cd "release-artifacts/$name" && zip -qr "$GITHUB_WORKSPACE/release-zips/$name.zip" .)
+          done
+          awk '/^## / { if (seen++) exit; next } seen { print }' CHANGELOG.md > release-notes.md
+          test -s release-notes.md
+
+      - name: Publish immutable version
+        if: steps.version.outputs.create == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        shell: bash
+        run: |
+          gh release create "$TAG" release-zips/*.zip --target "$GITHUB_SHA" --title "Zashboard $TAG" --notes-file release-notes.md
