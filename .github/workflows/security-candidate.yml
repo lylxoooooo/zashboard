@@ -17,57 +17,26 @@ jobs:
         with:
           node-version: '24'
       - uses: pnpm/action-setup@v6
-      - name: Resolve lockfile without executing dependency scripts
-        run: pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
-      - name: Export generated lockfile and policy
+      - name: Verify generated lockfile integrity
         run: |
-          python3 - <<'PY'
-          import pathlib, hashlib
-          for f, marker in [('pnpm-lock.yaml','LOCK'), ('pnpm-workspace.yaml','POLICY')]:
-              data = pathlib.Path(f).read_bytes()
-              print(marker + '_SHA256 ' + hashlib.sha256(data).hexdigest())
-              for line in data.decode().splitlines():
-                  print(marker + '|' + line)
-              print(marker + '_END')
-          PY
-      - name: npm and OSV scan
+          echo '5788aa684d48c3827e81afa805b0933eadd7a646a10b46b836ba2bf75bfaaa57  pnpm-lock.yaml' | sha256sum --check
+          echo '40c30cf1f33add3f4cdba711ccee156b33b2b68f76634caa46a314a62b9b0fde  pnpm-workspace.yaml' | sha256sum --check
+      - name: npm registry audit
         run: |
           mkdir -p audit-results
-          code=0
-          pnpm audit --json > audit-results/npm.json || code=$?
-          echo "NPM_EXIT=$code"
-          python3 - <<'PY'
-          import json, pathlib, re, urllib.request
-          data=json.loads(pathlib.Path('audit-results/npm.json').read_text())
-          print('NPM_RESULT',json.dumps({'metadata':data.get('metadata'), 'advisories':[{'name':a['module_name'],'severity':a['severity'],'fixed':a['patched_versions'],'id':a.get('github_advisory_id'),'findings':a.get('findings')} for a in data.get('advisories',{}).values()]}),flush=True)
-          lock=pathlib.Path('pnpm-lock.yaml').read_text()
-          section=lock.split('\npackages:\n',1)[1].split('\nsnapshots:\n',1)[0]
-          entries=[]
-          for l in section.splitlines():
-              if re.match(r'^  \S.*:$',l):
-                  n,v=l.strip()[:-1].strip("'").rsplit('@',1)
-                  entries.append({'package':{'name':n,'ecosystem':'npm'},'version':v})
-          assert entries
-          hits=[]
-          for start in range(0,len(entries),100):
-              batch=entries[start:start+100]
-              req=urllib.request.Request('https://api.osv.dev/v1/querybatch',data=json.dumps({'queries':batch}).encode(),headers={'Content-Type':'application/json'})
-              with urllib.request.urlopen(req,timeout=45) as res: results=json.load(res)['results']
-              assert len(results)==len(batch)
-              for p,r in zip(batch,results):
-                  if r.get('vulns'): hits.append({'name':p['package']['name'],'version':p['version'],'ids':[x['id'] for x in r['vulns']]})
-          report={'scanned':len(entries),'matches':hits}
-          pathlib.Path('audit-results/osv.json').write_text(json.dumps(report,indent=2))
-          print('OSV_COMPLETE',json.dumps(report),flush=True)
-          if not data.get('metadata') or data.get('advisories') or hits: raise SystemExit(1)
-          PY
-          test "$code" = 0
-      - name: Install verified dependencies
+          status=0
+          pnpm audit --json > audit-results/npm-all.json || status=1
+          pnpm audit --prod --json > audit-results/npm-prod.json || status=1
+          node -e 'for (const f of ["all","prod"]) { const r = require("./audit-results/npm-"+f+".json"); console.log("NPM_"+f, JSON.stringify(r.metadata)); if (!r.metadata || Object.values(r.metadata.vulnerabilities).some(Boolean)) process.exitCode=1 }'
+          exit "$status"
+      - name: OSV exact-version scan
+        run: python3 scripts/audit-dependencies.py
+      - name: Frozen install
         run: pnpm install --frozen-lockfile
-      - name: Type check and unit tests
+      - name: Type check and regression tests
         run: |
           pnpm run type-check
-          node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs
+          node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs test/dependency-security.test.mjs
       - name: Lint configuration compatibility
         run: pnpm exec eslint --print-config src/main.ts > /dev/null
       - name: Full-font build and PWA verification
@@ -80,13 +49,10 @@ jobs:
         run: |
           pnpm test:setup
           pnpm test:verify
-      - name: Store candidate and reports
+      - name: Store audit results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: security-candidate
-          path: |
-            pnpm-lock.yaml
-            pnpm-workspace.yaml
-            audit-results/
+          name: security-candidate-results
+          path: audit-results/
           retention-days: 7
