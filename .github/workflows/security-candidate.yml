@@ -68,6 +68,8 @@ jobs:
         run: |
           pnpm run type-check
           node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs
+      - name: Lint configuration compatibility
+        run: pnpm exec eslint --print-config src/main.ts > /dev/null
       - name: Full-font build and PWA verification
         run: |
           pnpm run build
