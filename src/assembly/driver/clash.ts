@@ -39,6 +39,7 @@ import {
 } from '@/api/clash'
 import { proxyMap } from '@/assembly/proxies/state'
 import { PROXY_TYPE } from '@/constant'
+import { withFileSubscriptionInfo } from '@/helper/file-subscription-info'
 import type { ClashConnectionRawMessage, Connection, Log } from '@/types'
 import { head } from 'lodash'
 import { shallowRef, watch } from 'vue'
@@ -181,9 +182,9 @@ export const clashDriver: Driver = {
 
       return {
         proxies: proxyRes.data.proxies,
-        providers: Object.values(providerRes.data.providers).filter(
-          (provider) => provider.name !== 'default' && provider.vehicleType !== 'Compatible',
-        ),
+        providers: Object.values(providerRes.data.providers)
+          .filter((provider) => provider.name !== 'default' && provider.vehicleType !== 'Compatible')
+          .map(withFileSubscriptionInfo),
       }
     },
     select: (group, name) => done(selectProxyAPI(group, name)),

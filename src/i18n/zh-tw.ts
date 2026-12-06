@@ -502,6 +502,7 @@ const zhTW: LANG_MESSAGE = {
   autoCleanupIntervalQuarter: '每季度',
   autoCleanupIntervalNever: '永不',
   remainingTraffic: '剩餘流量',
+  subscriptionExpiry: '套餐到期時間',
   ruleHitCount: '命中: {count} 次',
   ruleLastHit: '最後命中: {time}',
   ruleMissCount: '未命中: {count} 次',

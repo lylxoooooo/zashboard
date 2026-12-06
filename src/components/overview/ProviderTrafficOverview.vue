@@ -62,7 +62,10 @@
           ></progress>
         </div>
         <div class="text-base-content/30 text-xs">
-          {{ $t('remainingTraffic') }}: {{ provider.remainingStr }}
+          <div>{{ $t('remainingTraffic') }}: {{ provider.remainingStr }}</div>
+          <div v-if="provider.expireStr">
+            {{ $t('subscriptionExpiry') }}: {{ provider.expireStr }}
+          </div>
         </div>
       </div>
     </div>
@@ -72,6 +75,7 @@
 <script setup lang="ts">
 import { prettyBytesHelper } from '@/helper/utils'
 import { proxyProviederList } from '@/assembly/proxies'
+import dayjs from 'dayjs'
 import { toFinite } from 'lodash'
 import { computed } from 'vue'
 
@@ -84,6 +88,7 @@ interface ProviderTrafficInfo {
   usedStr: string
   remainingStr: string
   totalStr: string
+  expireStr: string
 }
 
 const providersWithTraffic = computed<ProviderTrafficInfo[]>(() => {
@@ -93,7 +98,7 @@ const providersWithTraffic = computed<ProviderTrafficInfo[]>(() => {
       return info && info.Total && info.Total > 0
     })
     .map((provider) => {
-      const { Download = 0, Upload = 0, Total = 0 } = provider.subscriptionInfo!
+      const { Download = 0, Upload = 0, Total = 0, Expire = 0 } = provider.subscriptionInfo!
       const used = Download + Upload
       const remaining = Math.max(0, Total - used)
       const percentage = Total > 0 ? toFinite(((used / Total) * 100).toFixed(2)) : 0
@@ -107,6 +112,10 @@ const providersWithTraffic = computed<ProviderTrafficInfo[]>(() => {
         usedStr: prettyBytesHelper(used, { binary: true }),
         remainingStr: prettyBytesHelper(remaining, { binary: true }),
         totalStr: prettyBytesHelper(Total, { binary: true }),
+        expireStr:
+          Number.isFinite(Expire) && Expire > 0 && dayjs(Expire * 1000).isValid()
+            ? dayjs(Expire * 1000).format('YYYY-MM-DD')
+            : '',
       }
     })
 })

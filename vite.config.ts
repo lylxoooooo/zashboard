@@ -21,6 +21,14 @@ const getGitCommitId = (): string => {
   }
 }
 
+const getBuildCommitId = (): string => {
+  try {
+    return execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
+  } catch {
+    return ''
+  }
+}
+
 // Selects which fonts get bundled. One of:
 //   all (default) | cdn | firasans | misans | pingfang | sarasa | none
 // See src/assets/load-fonts.ts for what each value loads.
@@ -31,6 +39,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(version),
     __COMMIT_ID__: JSON.stringify(getGitCommitId()),
+    __BUILD_COMMIT__: JSON.stringify(getBuildCommitId()),
     __FONT__: JSON.stringify(font),
   },
   base: './',

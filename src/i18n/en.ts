@@ -516,6 +516,7 @@ const en = {
   autoCleanupIntervalQuarter: 'Quarterly',
   autoCleanupIntervalNever: 'Never',
   remainingTraffic: 'Remaining',
+  subscriptionExpiry: 'Subscription expiry',
   ruleHitCount: 'Hit: {count} times',
   ruleLastHit: 'Last hit: {time}',
   ruleMissCount: 'Miss: {count} times',

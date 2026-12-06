@@ -518,6 +518,7 @@ const ru: LANG_MESSAGE = {
   autoCleanupIntervalQuarter: 'Ежеквартально',
   autoCleanupIntervalNever: 'Никогда',
   remainingTraffic: 'Осталось',
+  subscriptionExpiry: 'Срок действия подписки',
   ruleHitCount: 'Попадание: {count} раз',
   ruleLastHit: 'Последнее попадание: {time}',
   ruleMissCount: 'Промах: {count} раз',
