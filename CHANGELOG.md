@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.31.1](https://github.com/lylxoooooo/zashboard/compare/v3.31.0...v3.31.1)
+
+Security maintenance release. No intentional changes to UI, features, or Mihomo API behavior.
+
+### Security
+
+* Update DOMPurify, Vue I18n and its related packages, Axios, Vue, and Vite.
+* Resolve vulnerable transitive dependencies, including cross-spawn, follow-redirects, fast-uri, glob, minimatch, terser, and serialize-javascript; remove the affected esbuild version from the resolved dependency graph.
+* Preserve the seven-day package maturity policy with narrowly scoped, exact-version exceptions for the security update.
+* Add full-lockfile npm and OSV audits and a regression test for the Vue I18n reserved-locale-key fix. OSV's remaining GHSA-mp7h-j8pr-w35w match for 11.4.25 is recorded explicitly as a reviewed range discrepancy, not hidden.
+* Require security and regression checks before deployment. A clean scan is not a guarantee against undisclosed vulnerabilities.
+
 ## [3.31.0](https://github.com/lylxoooooo/zashboard/compare/v3.30.0...v3.31.0)
 
 First independent maintenance release of this fork, based on upstream Zashboard 3.30.0.
