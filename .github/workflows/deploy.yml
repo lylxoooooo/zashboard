@@ -47,7 +47,7 @@ jobs:
         if: matrix.font.key == 'all'
         run: |
           pnpm run type-check
-          node --test test/dashboard-update.test.mjs
+          node --test test/dashboard-update.test.mjs test/file-subscription-info.test.mjs
 
       - name: Build
         env:
